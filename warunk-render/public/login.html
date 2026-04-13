@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Login — Warunk POS</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--b9:#060e1f;--b8:#0f2347;--b7:#1a3a6b;--b6:#1e50a0;--b5:#2563eb;--b4:#3b82f6;--b3:#60a5fa;--b1:#dbeafe;--ok:#059669;--er:#dc2626}
+html,body{height:100%;font-family:'Sora',sans-serif;overflow:hidden}
+.bg{position:fixed;inset:0;z-index:0;background:url('https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?w=1600&q=80') center/cover no-repeat}
+.bg::before{content:'';position:absolute;inset:0;backdrop-filter:blur(3px)}
+.bg::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(6,14,31,.88) 0%,rgba(15,35,71,.82) 40%,rgba(37,99,235,.65) 100%)}
+.particles{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.p{position:absolute;border-radius:50%;animation:float linear infinite}
+@keyframes float{0%{transform:translateY(110vh) scale(0);opacity:0}10%{opacity:.6}90%{opacity:.3}100%{transform:translateY(-10vh) scale(1.2);opacity:0}}
+.wrap{position:relative;z-index:10;height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.card{width:420px;max-width:100%;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.18);border-radius:24px;backdrop-filter:blur(24px);box-shadow:0 32px 80px rgba(6,14,31,.6),inset 0 1px 0 rgba(255,255,255,.2);overflow:hidden;animation:cardIn .6s cubic-bezier(.34,1.3,.64,1)}
+@keyframes cardIn{from{opacity:0;transform:translateY(40px) scale(.96)}to{opacity:1;transform:none}}
+.card-top{background:linear-gradient(135deg,var(--b8),var(--b5));padding:32px 32px 24px;text-align:center;position:relative;overflow:hidden}
+.card-top::before{content:'🍜';position:absolute;font-size:140px;opacity:.06;right:-20px;top:-20px;transform:rotate(-15deg);line-height:1}
+.logo-wrap{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;background:rgba(255,255,255,.15);border-radius:18px;margin-bottom:14px;font-size:32px;border:2px solid rgba(255,255,255,.25)}
+.brand-name{font-size:22px;font-weight:800;color:#fff;margin-bottom:4px}
+.brand-sub{font-size:12px;color:rgba(255,255,255,.65)}
+.card-body{padding:28px 32px 32px}
+.demo-box{background:rgba(255,255,255,.06);border-radius:10px;padding:11px 13px;margin-bottom:18px;border:1px solid rgba(255,255,255,.12)}
+.demo-title{font-size:10px;font-weight:700;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.7px;margin-bottom:6px}
+.demo-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:3px}
+.demo-role{font-size:11px;color:rgba(255,255,255,.7);font-weight:600}
+.demo-cred{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--b3);cursor:pointer;background:rgba(59,130,246,.15);padding:2px 8px;border-radius:6px;border:1px solid rgba(59,130,246,.2);transition:all .15s}
+.demo-cred:hover{background:rgba(59,130,246,.3);color:#fff}
+.error-box{background:rgba(220,38,38,.15);border:1.5px solid rgba(220,38,38,.4);border-radius:10px;padding:10px 13px;margin-bottom:14px;display:flex;align-items:center;gap:8px;animation:shake .3s ease}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.error-box span{font-size:12.5px;font-weight:700;color:#fca5a5}
+.field{margin-bottom:16px}
+.field-label{display:block;font-size:11px;font-weight:700;color:rgba(255,255,255,.6);margin-bottom:6px;text-transform:uppercase;letter-spacing:.6px}
+.field-wrap{position:relative}
+.field-ic{position:absolute;left:13px;top:50%;transform:translateY(-50%);font-size:16px;pointer-events:none}
+.field-input{width:100%;padding:12px 13px 12px 42px;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.2);border-radius:12px;color:#fff;font-size:14px;font-family:'Sora',sans-serif;transition:all .2s;outline:none}
+.field-input::placeholder{color:rgba(255,255,255,.35)}
+.field-input:focus{background:rgba(255,255,255,.16);border-color:var(--b4);box-shadow:0 0 0 3px rgba(59,130,246,.2)}
+.eye-btn{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:16px;color:rgba(255,255,255,.5);padding:4px}
+.btn-login{width:100%;padding:14px;border:none;border-radius:12px;background:linear-gradient(135deg,var(--b5),var(--b6));color:#fff;font-size:14px;font-weight:800;cursor:pointer;font-family:'Sora',sans-serif;transition:all .25s;box-shadow:0 6px 20px rgba(37,99,235,.4);display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-login:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(37,99,235,.5)}
+.card-footer{padding:12px 32px 20px;text-align:center;font-size:11px;color:rgba(255,255,255,.35)}
+.food-tags{position:fixed;bottom:0;left:0;right:0;z-index:5;display:flex;justify-content:center;gap:12px;padding:16px;flex-wrap:wrap;pointer-events:none}
+.ftag{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:20px;padding:5px 12px;font-size:11.5px;font-weight:600;color:rgba(255,255,255,.6);backdrop-filter:blur(8px);animation:tagFloat 3s ease-in-out infinite}
+@keyframes tagFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="particles" id="particles"></div>
+<div class="food-tags">
+  <div class="ftag">🍜 Mie Ayam Original</div>
+  <div class="ftag">🥣 Bakso Beranak</div>
+  <div class="ftag">🥟 Pangsit Goreng</div>
+  <div class="ftag" style="animation-delay:.8s">🫕 Dimsum Mix</div>
+  <div class="ftag" style="animation-delay:1.2s">☕ Warunk POS</div>
+</div>
+<div class="wrap">
+  <div class="card">
+    <div class="card-top">
+      <div class="logo-wrap">🍜</div>
+      <div class="brand-name">Warunk POS</div>
+      <div class="brand-sub">Sistem Kasir · Node.js + MySQL</div>
+    </div>
+    <div class="card-body">
+      <div class="demo-box">
+        <div class="demo-title">🔑 Akun Demo</div>
+        <div class="demo-row"><span class="demo-role">👑 Admin</span><span class="demo-cred" onclick="fill('admin','admin123')">admin / admin123</span></div>
+        <div class="demo-row"><span class="demo-role">🧾 Kasir 1</span><span class="demo-cred" onclick="fill('kasir1','kasir123')">kasir1 / kasir123</span></div>
+        <div class="demo-row"><span class="demo-role">🧾 Kasir 2</span><span class="demo-cred" onclick="fill('kasir2','kasir456')">kasir2 / kasir456</span></div>
+      </div>
+      <div id="err-box" style="display:none" class="error-box"><span>❌</span><span>Username atau password salah!</span></div>
+      <form method="POST" action="/login" id="frm">
+        <div class="field">
+          <label class="field-label">Username</label>
+          <div class="field-wrap">
+            <span class="field-ic">👤</span>
+            <input type="text" name="username" id="u" class="field-input" placeholder="admin / kasir1 / kasir2" required autocomplete="off">
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">Password</label>
+          <div class="field-wrap">
+            <span class="field-ic">🔒</span>
+            <input type="password" name="password" id="p" class="field-input" placeholder="Masukkan password" required>
+            <button type="button" class="eye-btn" id="eye" onclick="togglePass()">👁</button>
+          </div>
+        </div>
+        <button type="submit" class="btn-login">🚀 Masuk Sekarang</button>
+      </form>
+    </div>
+    <div class="card-footer">Warunk POS v2.0 · Node.js + MySQL · Railway</div>
+  </div>
+</div>
+<script>
+const q = new URLSearchParams(location.search);
+if(q.get('error')) document.getElementById('err-box').style.display='flex';
+function fill(u,p){ document.getElementById('u').value=u; document.getElementById('p').value=p; }
+function togglePass(){ const i=document.getElementById('p'),e=document.getElementById('eye'); i.type=i.type==='password'?'text':'password'; e.textContent=i.type==='password'?'👁':'🙈'; }
+const c=document.getElementById('particles');
+for(let i=0;i<18;i++){const d=document.createElement('div');d.className='p';const s=Math.random()*14+4;Object.assign(d.style,{left:Math.random()*100+'%',width:s+'px',height:s+'px',background:'rgba(59,130,246,.4)',animationDuration:(Math.random()*14+8)+'s',animationDelay:(Math.random()*8)+'s'});c.appendChild(d);}
+</script>
+</body>
+</html>
